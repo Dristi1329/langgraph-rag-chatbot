@@ -1,0 +1,22 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: dristi29/rag-chat-backend:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./chatbot.db:/app/chatbot.db
+
+  frontend:
+    build:
+      context: ./rag-chat-app/frontend
+      dockerfile: Dockerfile
+    image: dristi29/rag-chat-frontend:latest
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

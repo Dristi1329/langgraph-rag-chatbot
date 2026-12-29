@@ -1,0 +1,17 @@
+# Secrets & Environment
+.env
+
+# Python virtual environment & cache
+myenv/
+venv/
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite3
+
+# Frontend dependencies & build output
+node_modules/
+rag-chat-app/frontend/node_modules/
+rag-chat-app/frontend/dist/

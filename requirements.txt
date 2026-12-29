@@ -1,0 +1,16 @@
+﻿fastapi
+uvicorn
+python-multipart
+python-dotenv
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+langchain-text-splitters
+langgraph
+langgraph-checkpoint-sqlite
+faiss-cpu
+pypdf
+ddgs
+duckduckgo-search
+langchain-tavily

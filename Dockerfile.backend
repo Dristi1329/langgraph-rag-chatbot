@@ -1,0 +1,17 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+# Copy and install dependencies in two smaller layers to avoid push timeouts
+COPY requirements.txt .
+RUN pip install --no-cache-dir faiss-cpu numpy
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend code
+COPY langgraph_*.py ./
+COPY rag-chat-app/backend ./rag-chat-app/backend
+
+EXPOSE 8000
+
+# Run FastAPI
+CMD ["uvicorn", "rag-chat-app.backend.api:app", "--host", "0.0.0.0", "--port", "8000"]
